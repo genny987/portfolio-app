@@ -434,9 +434,9 @@ const LANGS = {
     notes: 'Notes', notesPlaceholder: 'Investment thesis, reminders, entry rationale…',
     editNotes: 'Edit', saveNotes: 'Save', noNotes: 'No notes yet.',
     // Dividends
-    divAmount: 'Amount €', divPerShare: '€/share',
+    divAmount: 'Total received €', divPerShare: '€/share',
     divTotal: 'Total dividends', divTx: 'Dividend payment',
-    divHint: 'Enter total amount received, or per-share amount (auto-multiplied by current qty)',
+    divHint: 'Enter the TOTAL amount received (not per share). Quantity and commission are not used.',
     divType: 'Dividend',
     traspasoBtn: 'Traspaso',
     traspasoTitle: 'Fund Transfer (Traspaso)',
@@ -575,9 +575,9 @@ const LANGS = {
     setCurrency: 'Imposta valuta',
     notes: 'Note', notesPlaceholder: 'Tesi di investimento, promemoria, motivazione di ingresso…',
     editNotes: 'Modifica', saveNotes: 'Salva', noNotes: 'Nessuna nota.',
-    divAmount: 'Importo €', divPerShare: '€/quota',
+    divAmount: 'Totale incassato €', divPerShare: '€/quota',
     divTotal: 'Dividendi totali', divTx: 'Pagamento dividendo',
-    divHint: 'Inserisci importo totale, o per quota (moltiplicato automaticamente per la quantità)',
+    divHint: 'Inserisci l\'importo TOTALE incassato (non per quota). Quantità e commissione non vengono usate.',
     divType: 'Dividendo',
     traspasoBtn: 'Traspaso',
     traspasoTitle: 'Trasferimento fondi (Traspaso)',
@@ -712,9 +712,9 @@ const LANGS = {
     setCurrency: 'Asignar divisa',
     notes: 'Notas', notesPlaceholder: 'Tesis de inversión, recordatorios, razón de entrada…',
     editNotes: 'Editar', saveNotes: 'Guardar', noNotes: 'Sin notas.',
-    divAmount: 'Importe €', divPerShare: '€/título',
+    divAmount: 'Total cobrado €', divPerShare: '€/título',
     divTotal: 'Dividendos totales', divTx: 'Pago de dividendo',
-    divHint: 'Introduce el importe total, o por título (multiplicado por la cantidad actual)',
+    divHint: 'Introduce el importe TOTAL cobrado (no por título). Cantidad y comisión no se usan.',
     divType: 'Dividendo',
     traspasoBtn: 'Traspaso',
     traspasoTitle: 'Traspaso de fondos',
@@ -1614,9 +1614,9 @@ function renderDetail(p) {
   ${(state.txForm.a==='Traspaso Out'||state.txForm.a==='Traspaso In')?`<div style="font-size:11px;color:#f59e0b;margin-bottom:8px;background:rgba(245,158,11,0.06);padding:7px 10px;border-radius:6px;border-left:2px solid #f59e0b">${state.txForm.a==='Traspaso Out'?T('traspasoHintOut'):T('traspasoHintIn')}</div>`:''}
   <div class="fg-grid">
     <div class="fg"><label>${T('date')}</label>${dateInput('tx_d', state.txForm.d, "tf('d',this.value)")}</div>
-    <div class="fg"><label>${T('qty')}</label><input id="tx_q" placeholder="0.00" value="${state.txForm.q}" oninput="tf('q',this.value)"></div>
-    <div class="fg"><label>${T('price')} ${state.txForm.a==='Traspaso Out'?'<span style="font-size:10px;color:#64748b">(auto)</span>':''}</label>${state.txForm.a==='Traspaso Out'?`<div style="background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:8px 12px;font-size:13px;color:#475569;font-style:italic">avg cost</div>`:`<input type="number" step="0.0001" placeholder="0.00" value="${state.txForm.p}" oninput="tf('p',this.value)">`}</div>
-    <div class="fg"><label>${T('comm')}</label><input placeholder="0" value="${state.txForm.c}" oninput="tf('c',this.value)"></div>
+    ${state.txForm.a==='Dividend'?'':`<div class="fg"><label>${T('qty')}</label><input id="tx_q" placeholder="0.00" value="${state.txForm.q}" oninput="tf('q',this.value)"></div>`}
+    <div class="fg"><label>${state.txForm.a==='Dividend'?T('divAmount'):T('price')} ${state.txForm.a==='Traspaso Out'?'<span style="font-size:10px;color:#64748b">(auto)</span>':''}</label>${state.txForm.a==='Traspaso Out'?`<div style="background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:8px 12px;font-size:13px;color:#475569;font-style:italic">avg cost</div>`:`<input type="number" step="0.0001" placeholder="0.00" value="${state.txForm.p}" oninput="tf('p',this.value)">`}</div>
+    ${state.txForm.a==='Dividend'?'':`<div class="fg"><label>${T('comm')}</label><input placeholder="0" value="${state.txForm.c}" oninput="tf('c',this.value)"></div>`}
     <div class="fg"><label>${T('type')}</label><select onchange="tf('a',this.value)"><option value="Buy" ${state.txForm.a==='Buy'?'selected':''}>${T('txBuy')}</option><option value="Sell" ${state.txForm.a==='Sell'?'selected':''}>${T('txSell')}</option><option value="Dividend" ${state.txForm.a==='Dividend'?'selected':''}>${T('divType')}</option></select></div>
   </div>
   <div class="btns"><button class="btn btn-gr" onclick="ct()">${T('confirm')}</button><button class="btn btn-gy" onclick="state.showAddTx=false;state.txForm={a:'Buy',d:todayHTML(),q:'',p:'',c:'0'};render()">${T('cancel')}</button></div>
@@ -4614,8 +4614,8 @@ loadSettings();
 // ─── VERSION ─────────────────────────────────────────────────────────────────
 // Bump APP_VERSION (and the date) every time a new file is produced:
 //   patch (1.0.1) = bug fix · minor (1.1.0) = new feature · major (2.0.0) = big change / data format
-const APP_VERSION = '1.0.1';
-const APP_DATE = '2026-11-21';
+const APP_VERSION = '1.0.2';
+const APP_DATE = '2026-12-19';
 const APP_ONLINE_URL = 'https://genny987.github.io/portfolio-app/index.html';
 const VT = {
   en: {about:'About', ok:'✓ same version as the online app', older:v=>`⚠ the online app is newer (v${v}) — replace this file`, newer:v=>`this file is newer than the online app (v${v}) — upload it to GitHub`},
