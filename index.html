@@ -332,7 +332,7 @@ const LANGS = {
     sells: 'sells', sellSingular: 'sell', allocationTitle: 'Open positions allocation', alInvested: 'Invested', alValue: 'Value', breakdownTitle: 'Portfolio breakdown',
     perfTitle: 'Position performance',
     openPositions: 'Open positions', total: 'Total',
-    unrealisedSection: 'Unrealised', fromExits: 'From exits', interestIncome: 'Interest income', totalNetRealised: 'Total net realised', realisedPLSection: 'Realised', totalRealised: 'Total realised', realisedNetShort: 'Net (after est. IRPF)', ifSoldToday: 'If sold today (est. net):', ifSoldTodayHint: 'Open-position gain minus the extra IRPF that selling everything today would add to this year\'s realised gains. Tax is computed on the fiscal cost (inherited through traspasos).', allTime: 'All-time', noRealisedYear: 'No realised P&L this year', ytdPartial: names => `Year-to-date figure is incomplete — no price near Jan 1 for: ${names.join(', ')}.`, ytdMarketOnly: 'Some assets lack a value near Jan 1 — YTD figure is partial',
+    unrealisedSection: 'Unrealised', fromExits: 'From exits', interestIncome: 'Interest income', dividendIncome: 'Dividends', divNetLabel: 'Dividends received (net)', totalNetRealised: 'Total net realised', realisedPLSection: 'Realised', totalRealised: 'Total realised', realisedNetShort: 'Net (after est. IRPF)', ifSoldToday: 'If sold today (est. net):', ifSoldTodayHint: 'Open-position gain minus the extra IRPF that selling everything today would add to this year\'s realised gains. Tax is computed on the fiscal cost (inherited through traspasos).', allTime: 'All-time', noRealisedYear: 'No realised P&L this year', ytdPartial: names => `Year-to-date figure is incomplete — no price near Jan 1 for: ${names.join(', ')}.`, ytdMarketOnly: 'Some assets lack a value near Jan 1 — YTD figure is partial',
     qty: 'Quantity', avgCost: 'Avg. Cost', currentPrice: 'Current price', value: 'Value',
     txHistory: 'Transaction history', addTx: '+ Add', newTx: 'New transaction',
     date: 'Date', price: 'Price €', comm: 'Commission €', type: 'Type',
@@ -480,7 +480,7 @@ const LANGS = {
     sells: 'vendite', sellSingular: 'vendita', allocationTitle: 'Allocazione posizioni aperte', alInvested: 'Investito', alValue: 'Valore', breakdownTitle: 'Breakdown portafoglio',
     perfTitle: 'Performance posizioni',
     openPositions: 'Posizioni aperte', total: 'Totale',
-    unrealisedSection: 'Non realizzato', fromExits: 'Da vendite/uscite', interestIncome: 'Interessi', totalNetRealised: 'Totale netto realizzato', realisedPLSection: 'Realizzato', totalRealised: 'Totale realizzato', realisedNetShort: 'Netto (dopo IRPF stim.)', ifSoldToday: 'Se vendessi oggi (netto stim.):', ifSoldTodayHint: 'Plusvalenza delle posizioni aperte meno l\'IRPF aggiuntivo che una vendita totale oggi comporterebbe sulle plusvalenze già realizzate quest\'anno. L\'imposta è calcolata sul costo fiscale (ereditato dai traspasi).', allTime: 'Sempre', noRealisedYear: 'Nessun P&L realizzato quest\'anno', ytdPartial: names => `Il dato year-to-date è incompleto — nessun prezzo vicino al 1 gennaio per: ${names.join(', ')}.`, ytdMarketOnly: 'Alcuni asset non hanno un valore vicino al 1 gennaio — YTD parziale',
+    unrealisedSection: 'Non realizzato', fromExits: 'Da vendite/uscite', interestIncome: 'Interessi', dividendIncome: 'Dividendi', divNetLabel: 'Dividendi incassati (netto)', totalNetRealised: 'Totale netto realizzato', realisedPLSection: 'Realizzato', totalRealised: 'Totale realizzato', realisedNetShort: 'Netto (dopo IRPF stim.)', ifSoldToday: 'Se vendessi oggi (netto stim.):', ifSoldTodayHint: 'Plusvalenza delle posizioni aperte meno l\'IRPF aggiuntivo che una vendita totale oggi comporterebbe sulle plusvalenze già realizzate quest\'anno. L\'imposta è calcolata sul costo fiscale (ereditato dai traspasi).', allTime: 'Sempre', noRealisedYear: 'Nessun P&L realizzato quest\'anno', ytdPartial: names => `Il dato year-to-date è incompleto — nessun prezzo vicino al 1 gennaio per: ${names.join(', ')}.`, ytdMarketOnly: 'Alcuni asset non hanno un valore vicino al 1 gennaio — YTD parziale',
     qty: 'Quantità', avgCost: 'PMC', currentPrice: 'Prezzo corrente', value: 'Valore',
     txHistory: 'Storico operazioni', addTx: '+ Aggiungi', newTx: 'Nuova operazione',
     date: 'Data', price: 'Prezzo €', comm: 'Comm. €', type: 'Tipo',
@@ -617,7 +617,7 @@ const LANGS = {
     sells: 'ventas', sellSingular: 'venta', allocationTitle: 'Asignación posiciones abiertas', alInvested: 'Invertido', alValue: 'Valor', breakdownTitle: 'Desglose de cartera',
     perfTitle: 'Rendimiento posiciones',
     openPositions: 'Posiciones abiertas', total: 'Total',
-    unrealisedSection: 'No realizado', fromExits: 'De ventas/salidas', interestIncome: 'Intereses', totalNetRealised: 'Total neto realizado', realisedPLSection: 'Realizado', totalRealised: 'Total realizado', realisedNetShort: 'Neto (tras IRPF est.)', ifSoldToday: 'Si vendiera hoy (neto est.):', ifSoldTodayHint: 'Ganancia de las posiciones abiertas menos el IRPF adicional que supondría vender todo hoy sobre las ganancias ya realizadas este año. El impuesto se calcula sobre el coste fiscal (heredado de los traspasos).', allTime: 'Histórico', noRealisedYear: 'Sin P&L realizado este año', ytdPartial: names => `El dato year-to-date está incompleto — sin precio cercano al 1 de enero para: ${names.join(', ')}.`, ytdMarketOnly: 'Algunos activos no tienen un valor cercano al 1 de enero — YTD parcial',
+    unrealisedSection: 'No realizado', fromExits: 'De ventas/salidas', interestIncome: 'Intereses', dividendIncome: 'Dividendos', divNetLabel: 'Dividendos cobrados (neto)', totalNetRealised: 'Total neto realizado', realisedPLSection: 'Realizado', totalRealised: 'Total realizado', realisedNetShort: 'Neto (tras IRPF est.)', ifSoldToday: 'Si vendiera hoy (neto est.):', ifSoldTodayHint: 'Ganancia de las posiciones abiertas menos el IRPF adicional que supondría vender todo hoy sobre las ganancias ya realizadas este año. El impuesto se calcula sobre el coste fiscal (heredado de los traspasos).', allTime: 'Histórico', noRealisedYear: 'Sin P&L realizado este año', ytdPartial: names => `El dato year-to-date está incompleto — sin precio cercano al 1 de enero para: ${names.join(', ')}.`, ytdMarketOnly: 'Algunos activos no tienen un valor cercano al 1 de enero — YTD parcial',
     qty: 'Cantidad', avgCost: 'PMC', currentPrice: 'Precio actual', value: 'Valor',
     txHistory: 'Historial operaciones', addTx: '+ Añadir', newTx: 'Nueva operación',
     date: 'Fecha', price: 'Precio €', comm: 'Comisión €', type: 'Tipo',
@@ -1435,6 +1435,10 @@ function renderOverview(t) {
     !showYTD || (p.d && new Date(p.d).getFullYear() === curYear)) : [];
   const bkNet = bkPayments.reduce((s,p)=>s+p.net,0);
   const bkGross = bkPayments.reduce((s,p)=>s+p.gross,0);
+  // Dividends received (net amounts as entered), open and closed positions, following the same period toggle
+  const divNet = [...positions.flatMap(p=>p.txs||[]), ...CLOSED.flatMap(c=>c.txs||[])]
+    .filter(t => t.a==='Dividend' && (!showYTD || yearOfDate(t.d)===curYear))
+    .reduce((s,t)=>s+(t.p||0),0);
 
   const posYtdTotal = ytdData.reduce((s,x)=>s+(x.ytd||0),0);
   const openPL = showYTD ? posYtdTotal : t.oP;
@@ -1480,7 +1484,11 @@ ${piaObj&&piaObj.redemption ? '' : `<div class="sum" style="${!inc.pias?'opacity
     <div class="sum"><span class="d" style="color:#94a3b8">${T('bkGrossLabel')}</span><span class="mn" style="color:#94a3b8">€${e2(bkGross)}</span></div>
     <div class="sum" style="margin-top:4px"><strong style="font-size:12px">${T('bkNetLabel')}</strong><span class="mn g" style="font-weight:600">+€${e2(bkNet)}</span></div>
   </div>` : ''}
-  ${(realPL !== 0 || bkGross > 0) ? `<div class="sum" style="margin-top:12px;border-top:2px solid #334155;padding-top:10px"><strong style="font-size:13px">${T('totalNetRealised')}</strong><span class="mn ${(secNetForTotal+bkNet)>=0?'g':'r'}" style="font-weight:700;font-size:14px">${(secNetForTotal+bkNet)>=0?'+':'-'}€${e2(Math.abs(secNetForTotal+bkNet))}</span></div>` : ''}
+  ${divNet > 0 ? `<div style="margin-top:12px;border-top:1px solid #1e293b;padding-top:10px">
+    <div style="font-size:10px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">${T('dividendIncome')}${showYTD?` <span style="color:#475569;font-weight:400;text-transform:none;letter-spacing:normal">(${curYear})</span>`:''}</div>
+    <div class="sum"><strong style="font-size:12px">${T('divNetLabel')}</strong><span class="mn g" style="font-weight:600">+€${e2(divNet)}</span></div>
+  </div>` : ''}
+  ${(realPL !== 0 || bkGross > 0 || divNet > 0) ? `<div class="sum" style="margin-top:12px;border-top:2px solid #334155;padding-top:10px"><strong style="font-size:13px">${T('totalNetRealised')}</strong><span class="mn ${(secNetForTotal+bkNet+divNet)>=0?'g':'r'}" style="font-weight:700;font-size:14px">${(secNetForTotal+bkNet+divNet)>=0?'+':'-'}€${e2(Math.abs(secNetForTotal+bkNet+divNet))}</span></div>` : ''}
 </div>`;
 
   const perf = [...positions].sort((a,b)=>{
@@ -4614,7 +4622,7 @@ loadSettings();
 // ─── VERSION ─────────────────────────────────────────────────────────────────
 // Bump APP_VERSION (and the date) every time a new file is produced:
 //   patch (1.0.1) = bug fix · minor (1.1.0) = new feature · major (2.0.0) = big change / data format
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.1.0';
 const APP_DATE = '2026-12-19';
 const APP_ONLINE_URL = 'https://genny987.github.io/portfolio-app/index.html';
 const VT = {
